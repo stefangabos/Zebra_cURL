@@ -12,7 +12,7 @@
  *  Read more {@link https://github.com/stefangabos/Zebra_cURL/ here}.
  *
  *  @author     Stefan Gabos <contact@stefangabos.ro>
- *  @version    2.0.0 (last revision: August 24, 2026)
+ *  @version    2.0.0 (last revision: November 03, 2026)
  *  @copyright  © 2013 - 2026 Stefan Gabos
  *  @license    https://www.gnu.org/licenses/lgpl-3.0.txt GNU LESSER GENERAL PUBLIC LICENSE
  *  @package    Zebra_cURL
@@ -2606,8 +2606,9 @@ class Zebra_cURL {
         foreach ($this->_running_map as $resource_number => $handle) {
 
             // detach the request's handle from the multi handle and close it
+            // (since PHP 8.0 handles are objects freed automatically, curl_close() has no effect there and is deprecated since PHP 8.5)
             curl_multi_remove_handle($this->_multi_handle, $handle);
-            curl_close($handle);
+            if (PHP_VERSION_ID < 80000) curl_close($handle);
 
             // get the request associated with the handle
             $request = $this->_running[$resource_number];
@@ -3178,7 +3179,8 @@ class Zebra_cURL {
                     curl_multi_remove_handle($this->_multi_handle, $handle);
 
                     // make sure the handle gets closed
-                    curl_close($handle);
+                    // (since PHP 8.0 handles are objects freed automatically, curl_close() has no effect there and is deprecated since PHP 8.5)
+                    if (PHP_VERSION_ID < 80000) curl_close($handle);
 
                     // if we downloaded a file and there was no callback to close the file for us
                     if (isset($request['download']) && $request['download'] && is_resource($request['file_handler']))
