@@ -6,3 +6,7 @@
 .gitignore export-ignore
 composer.json export-ignore
 /.github export-ignore
+/tests export-ignore
+phpstan.neon export-ignore
+coding-standards.xml export-ignore
+composer.lock export-ignore
