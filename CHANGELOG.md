@@ -1,4 +1,4 @@
-## version 2.0.0 (TBA)
+## version 2.0.0 (November 03, 2026)
 
 **this version contains breaking changes.** in practice, most of them will affect very few users: if you use the library to make requests and read the results from a callback, there is likely nothing you need to change. each entry below says who is actually affected:
 
@@ -14,6 +14,7 @@
 - the minimum required PHP version is now 5.4 *- affects you only if you run PHP 5.3, released in 2009*
 
 ### other fixes and improvements
+- curl_close() is no longer called on PHP 8.0+, where it has no effect and is deprecated since PHP 8.5
 
 - fixed per-request options permanently overwriting instance options and leaking into subsequent requests
 - fixed cache key ignoring instance-level options, allowing cached responses to be shared between requests made with different credentials (existing cache files will not be reused and will expire on their own)
