@@ -1,4 +1,12 @@
 parameters:
-	level: 6
-	paths:
-		- Zebra_cURL.php
+
+    level: 6
+
+    paths:
+        - Zebra_cURL.php
+
+    # every option is read back from a plain array where phpstan has inferred a precise shape from a docblock;
+    # the guards the library makes against values that shape does not describe (a header that may be absent, a
+    # response code compared against a name) are exactly the point, so phpstan is told not to treat those
+    # docblock-derived types as certain
+    treatPhpDocTypesAsCertain: false

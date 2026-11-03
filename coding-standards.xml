@@ -19,11 +19,14 @@
         <!-- Don't warn about lines being too long -->
         <exclude name="Generic.Files.LineLength.TooLong"/>
 
-        <!-- Allow inline controls -->
-        <exclude name="Generic.ControlStructures.InlineControlStructure"/>
-
         <!-- Allow class names to be written in snake_case -->
         <exclude name="Squiz.Classes.ValidClassName.NotCamelCaps"/>
+
+        <!-- The class is deliberately not in a namespace - putting it in one is a major version's work -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
+
+        <!-- Private properties are prefixed with an underscore to indicate visibility -->
+        <exclude name="PSR2.Classes.PropertyDeclaration.Underscore"/>
 
         <!-- Don't force braces being on the same line as the function's declaration -->
         <exclude name="PSR2.Classes.ClassDeclaration.OpenBraceNewLine" />
@@ -44,6 +47,13 @@
         <!-- I write queries as multiline but the first thing after the opening  parenthesis is the opening quote -->
         <exclude name="PSR2.Methods.FunctionCallSignature.ContentAfterOpenBracket" />
 
+        <!-- PSR2 forbids every blank line in a multi-line call; the CommentedEmptyLineInFunctionCall rule below
+             allows a blank when the line after it is a comment, so array_merge() reads as a labelled list, and
+             reports every other blank. FirstArgumentPosition is off so the first labelling comment can sit a
+             blank line below the opening parenthesis. -->
+        <exclude name="PSR2.Methods.FunctionCallSignature.EmptyLine" />
+        <exclude name="PSR2.Methods.FunctionCallSignature.FirstArgumentPosition" />
+
         <!-- Allow blank line before the closing brace of a function -->
         <exclude name="PSR2.Methods.FunctionClosingBrace.SpacingBeforeClose" />
 
@@ -63,7 +73,35 @@
         <exclude name="Squiz.WhiteSpace.ControlStructureSpacing.SpacingAfterOpen" />
         <exclude name="Squiz.WhiteSpace.ControlStructureSpacing.SpacingBeforeClose" />
 
+        <!-- Single statement bodies are written without braces throughout this library - "if (!$this->_queue) return" -->
+        <exclude name="Generic.ControlStructures.InlineControlStructure"/>
+
+        <!-- Covered by the FunctionKeywordSpacing rule below, which allows the space on a named declaration
+             and forbids it on a closure. Both codes are named because the Squiz sniff extends the PEAR one. -->
+        <exclude name="PEAR.Functions.FunctionDeclaration.SpaceAfterFunction" />
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.SpaceAfterFunction" />
+
+        <!-- A closure short enough to sit on one line is written on one line - "function($value) { return $value; }".
+             The Kernighan/Ritchie rule below still checks named declarations, its checkClosures property being off. -->
+        <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.ContentAfterBrace" />
+        <exclude name="Squiz.WhiteSpace.ScopeClosingBrace.ContentBefore" />
+
+        <!-- Covered by the ClosureAwareMultipleStatements rule below, which allows the statement inside a one line closure -->
+        <exclude name="Generic.Formatting.DisallowMultipleStatements" />
+
     </rule>
+
+    <!-- One space after the "function" keyword when a name follows it, none when it does not - so
+    "function get($urls)" and "function($value) { ... }" are both correct. -->
+    <rule ref="tests/standards/Zebra/Sniffs/Functions/FunctionKeywordSpacingSniff.php" />
+
+    <!-- Each statement on a line by itself, except inside a closure - so "array_map(function($row) { return
+    $row['id']; }, $rows)" is fine while "$a = 1; $b = 2;" is still reported. -->
+    <rule ref="tests/standards/Zebra/Sniffs/Formatting/ClosureAwareMultipleStatementsSniff.php" />
+
+    <!-- Blank lines in a multi-line call are reported unless the line after the blank is a comment, so a call
+    written as a comment-labelled list of arguments is allowed while a stray blank between expressions is not. -->
+    <rule ref="tests/standards/Zebra/Sniffs/Formatting/CommentedEmptyLineInFunctionCallSniff.php" />
 
     <!-- Function declarations follow the "Kernighan/Ritchie style". The function brace is on the same line as the
     function declaration. One space is required between the closing parenthesis and the brace. -->
